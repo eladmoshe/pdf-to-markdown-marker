@@ -1,0 +1,45 @@
+# PDF to Markdown Converter - Cursor Rules
+
+## Build Plan Maintenance
+- **Always update build-plan.md** when completing tasks or making significant progress
+- **Mark completed checklist items** with ✅ and add completion notes with timestamp
+- **Update phase descriptions** if implementation differs from original plan
+- **Add new risks or learnings** to the Risk Management section
+- **Update success metrics** with actual results when available
+- **Maintain the "Current Status" section** with latest progress
+- **Update task counts** in the Current Status section
+
+## Code Quality Standards
+- Use TypeScript for all frontend code with strict type checking
+- Use Python type hints for all backend code
+- Follow the existing project structure and naming conventions
+- Write tests for all new functionality before implementation
+- Update documentation when adding new features or APIs
+- Use the specified tech stack: FastAPI, React, Tailwind, marker-pdf, Redis
+
+## Development Workflow
+- Implement features incrementally following the phases in build-plan.md
+- Test each component immediately after implementation
+- Use AI assistance for boilerplate code generation and complex logic
+- Prioritize simplicity and maintainability over clever solutions
+- Deploy and test early and often
+
+## Git Workflow
+- **Commit frequently** after completing small, logical units of work
+- **Always run tests before committing** - ensure all tests pass
+- Use descriptive commit messages following conventional commits format
+- Commit after each completed task or significant milestone
+- Never commit broken or failing code
+- Include both implementation and test changes in the same commit when appropriate
+
+## Documentation Updates
+- Update README.md when adding new setup steps or requirements
+- Generate API documentation automatically with FastAPI
+- Keep inline code comments up to date
+- Update deployment instructions when changing infrastructure
+
+## Error Handling
+- Always implement comprehensive error handling
+- Log errors with appropriate detail levels
+- Provide clear user-facing error messages
+- Add fallback strategies for critical functionality 
