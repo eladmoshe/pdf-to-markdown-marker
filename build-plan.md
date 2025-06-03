@@ -3,10 +3,11 @@
 
 ### Current Status
 - **Phase:** Phase 1 (Foundation/MVP) - **COMPLETED** ✅
-- **Last Updated:** June 1, 2025 - Phase 1 MVP Complete
+- **Last Updated:** June 3, 2025 - Logging Error Fix Applied
 - **Completed Tasks:** 15/27 (56%)
 - **Current Focus:** Phase 1 Complete - Ready for Phase 2
 - **Major Milestone:** 🎉 **Full PDF to Markdown conversion pipeline working!**
+- **Recent Fix:** ✅ **Resolved "Attempt to overwrite 'filename' in LogRecord" error**
 - **Next Phase:** User Experience enhancements (SSE, advanced UI features)
 
 ## 0. Guiding Principles
@@ -173,6 +174,7 @@
 - **Marker Model Size:** Pre-download models in Docker build
 - **Memory Usage:** Implement file size limits and timeouts
 - **Performance:** Add caching and optimize critical paths
+- **Logging Field Conflicts:** ✅ **RESOLVED** - Avoid using reserved LogRecord field names like 'filename' in extra logging data
 
 ### Development Risks
 - **Scope Creep:** Stick to MVP first, then iterate

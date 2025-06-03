@@ -69,7 +69,7 @@ class AppLogger:
         """Log conversion job start"""
         extra = {
             'job_id': job_id,
-            'filename': filename,
+            'file_name': filename,
             'file_size': file_size,
             'event': 'conversion_start'
         }
