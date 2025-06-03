@@ -1,5 +1,66 @@
 # PDF to Markdown Converter - Fresh Start with Marker
 
+## Quick Start
+
+### 🚀 One-Command Startup
+
+**For Development (with hot reload):**
+```bash
+./start-dev.sh
+```
+
+**For Production:**
+```bash
+./start-prod.sh
+```
+
+**To Stop All Services:**
+```bash
+./stop-services.sh
+```
+
+### What These Scripts Do
+
+- **`start-dev.sh`**: Starts both backend and frontend in development mode with hot reload, health checks, and live log streaming
+- **`start-prod.sh`**: Builds and starts both services in production mode with optimized settings
+- **`stop-services.sh`**: Cleanly stops all running services
+
+### Services & URLs
+
+Once started, you can access:
+- 🚀 **Frontend**: http://localhost:3000
+- 🔧 **Backend API**: http://localhost:8000
+- 📚 **API Documentation**: http://localhost:8000/docs
+- ❤️ **Health Check**: http://localhost:8000/health
+
+### Logs
+
+All logs are saved to the `logs/` directory:
+- `logs/backend.log` - Backend development logs
+- `logs/frontend.log` - Frontend development logs
+- `logs/backend-prod.log` - Backend production logs
+- `logs/frontend-prod.log` - Frontend production logs
+
+View live logs: `tail -f logs/backend.log logs/frontend.log`
+
+### Prerequisites
+
+Before running the scripts, ensure you have:
+
+1. **Backend Setup**:
+   ```bash
+   cd backend
+   python -m venv venv
+   source venv/bin/activate
+   pip install -r requirements.txt
+   ```
+
+2. **Frontend Setup**:
+   ```bash
+   cd frontend
+   npm install
+   ```
+
 ## Project Overview
 
 This document contains all specifications, testing requirements, and assets needed to build a modern PDF to Markdown converter using Marker as the core conversion engine. This is a complete rebuild based on lessons learned from the previous implementation.
