@@ -94,10 +94,9 @@ class PDFConverter:
         Raises:
             ValueError: If file is invalid
         """
-        # Check file size (max 50MB)
-        max_size = 50 * 1024 * 1024  # 50MB
-        if len(content) > max_size:
-            raise ValueError(f"File too large. Maximum size is {max_size // (1024*1024)}MB")
+        # Check file extension first
+        if not filename.lower().endswith('.pdf'):
+            raise ValueError("File must have .pdf extension")
         
         # Check minimum file size
         if len(content) < 100:
@@ -107,9 +106,10 @@ class PDFConverter:
         if not content.startswith(b'%PDF-'):
             raise ValueError("File is not a valid PDF")
         
-        # Check file extension
-        if not filename.lower().endswith('.pdf'):
-            raise ValueError("File must have .pdf extension")
+        # Check file size (max 50MB)
+        max_size = 50 * 1024 * 1024  # 50MB
+        if len(content) > max_size:
+            raise ValueError(f"File too large. Maximum size is {max_size // (1024*1024)}MB")
 
 # Global converter instance
 pdf_converter = PDFConverter() 

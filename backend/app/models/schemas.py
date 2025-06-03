@@ -17,6 +17,7 @@ class ConversionResponse(BaseModel):
     job_id: str = Field(..., description="Unique identifier for the conversion job")
     status: ConversionStatus = Field(..., description="Current status of the conversion")
     filename: str = Field(..., description="Original filename")
+    file_size: int = Field(..., description="Size of the file in bytes")
     created_at: datetime.datetime = Field(..., description="When the job was created")
     completed_at: Optional[datetime.datetime] = Field(None, description="When the job was completed")
     markdown_content: Optional[str] = Field(None, description="Converted markdown content")
