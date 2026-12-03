@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { FileText, AlertCircle, RefreshCw } from 'lucide-react';
 import FileUpload from './components/FileUpload';
 import ConversionProgress from './components/ConversionProgress';
@@ -105,7 +105,7 @@ function App() {
             <FileUpload
               onFileSelect={handleFileSelect}
               isUploading={isUploading}
-              error={error}
+              error={error ?? undefined}
             />
           )}
 

@@ -71,7 +71,7 @@ print_success "Backend started in production mode (PID: $BACKEND_PID)"
 print_status "Starting frontend server..."
 # Preview the built frontend with the same API proxy as development.
 cd frontend
-npm run preview -- --port 3000 --strictPort > ../logs/frontend-prod.log 2>&1 &
+npm run preview -- --host 127.0.0.1 --port 3000 --strictPort > ../logs/frontend-prod.log 2>&1 &
 FRONTEND_PID=$!
 cd ..
 

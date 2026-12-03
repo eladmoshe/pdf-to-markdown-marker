@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
+import { render, screen } from '@testing-library/react'
+import { useDropzone, type DropzoneState } from 'react-dropzone'
 import FileUpload from '../FileUpload'
 
 // Mock react-dropzone
@@ -8,7 +8,21 @@ vi.mock('react-dropzone', () => ({
   useDropzone: vi.fn()
 }))
 
-const mockUseDropzone = vi.mocked(await import('react-dropzone')).useDropzone
+const mockUseDropzone = vi.mocked(useDropzone)
+const defaultDropzone: DropzoneState = {
+  open: vi.fn(),
+  isFocused: false,
+  isDragActive: false,
+  isDragAccept: false,
+  isDragReject: false,
+  isFileDialogActive: false,
+  acceptedFiles: [],
+  fileRejections: [],
+  rootRef: { current: null },
+  inputRef: { current: null },
+  getRootProps: (props) => Object.assign({ 'data-testid': 'dropzone' }, props),
+  getInputProps: (props) => Object.assign({ 'data-testid': 'file-input' }, props),
+}
 
 describe('FileUpload', () => {
   const mockOnFileSelect = vi.fn()
@@ -16,17 +30,7 @@ describe('FileUpload', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     
-    // Default mock implementation
-    mockUseDropzone.mockReturnValue({
-      getRootProps: () => ({
-        'data-testid': 'dropzone'
-      }),
-      getInputProps: () => ({
-        'data-testid': 'file-input'
-      }),
-      isDragActive: false,
-      isDragReject: false
-    })
+    mockUseDropzone.mockReturnValue(defaultDropzone)
   })
 
   it('renders default state correctly', () => {
@@ -53,16 +57,7 @@ describe('FileUpload', () => {
   })
 
   it('shows drag active state', () => {
-    mockUseDropzone.mockReturnValue({
-      getRootProps: () => ({
-        'data-testid': 'dropzone'
-      }),
-      getInputProps: () => ({
-        'data-testid': 'file-input'
-      }),
-      isDragActive: true,
-      isDragReject: false
-    })
+    mockUseDropzone.mockReturnValue({ ...defaultDropzone, isDragActive: true })
 
     render(<FileUpload onFileSelect={mockOnFileSelect} />)
     
@@ -70,16 +65,7 @@ describe('FileUpload', () => {
   })
 
   it('shows drag reject state', () => {
-    mockUseDropzone.mockReturnValue({
-      getRootProps: () => ({
-        'data-testid': 'dropzone'
-      }),
-      getInputProps: () => ({
-        'data-testid': 'file-input'
-      }),
-      isDragActive: false,
-      isDragReject: true
-    })
+    mockUseDropzone.mockReturnValue({ ...defaultDropzone, isDragReject: true })
 
     render(<FileUpload onFileSelect={mockOnFileSelect} />)
     
@@ -88,52 +74,20 @@ describe('FileUpload', () => {
 
   it('calls onFileSelect when file is dropped', () => {
     const mockFile = new File(['test'], 'test.pdf', { type: 'application/pdf' })
-    let onDropCallback: (files: File[]) => void
-
-    mockUseDropzone.mockImplementation((options) => {
-      onDropCallback = options.onDrop!
-      return {
-        getRootProps: () => ({
-          'data-testid': 'dropzone'
-        }),
-        getInputProps: () => ({
-          'data-testid': 'file-input'
-        }),
-        isDragActive: false,
-        isDragReject: false
-      }
-    })
-
     render(<FileUpload onFileSelect={mockOnFileSelect} />)
-    
-    // Simulate file drop
-    onDropCallback!([mockFile])
-    
+    const onDrop = mockUseDropzone.mock.lastCall?.[0]?.onDrop
+    expect(onDrop).toBeTypeOf('function')
+    onDrop?.([mockFile], [], new Event('drop'))
+
     expect(mockOnFileSelect).toHaveBeenCalledWith(mockFile)
   })
 
   it('does not call onFileSelect when no files are dropped', () => {
-    let onDropCallback: (files: File[]) => void
-
-    mockUseDropzone.mockImplementation((options) => {
-      onDropCallback = options.onDrop!
-      return {
-        getRootProps: () => ({
-          'data-testid': 'dropzone'
-        }),
-        getInputProps: () => ({
-          'data-testid': 'file-input'
-        }),
-        isDragActive: false,
-        isDragReject: false
-      }
-    })
-
     render(<FileUpload onFileSelect={mockOnFileSelect} />)
-    
-    // Simulate empty file drop
-    onDropCallback!([])
-    
+    const onDrop = mockUseDropzone.mock.lastCall?.[0]?.onDrop
+    expect(onDrop).toBeTypeOf('function')
+    onDrop?.([], [], new Event('drop'))
+
     expect(mockOnFileSelect).not.toHaveBeenCalled()
   })
 
@@ -181,4 +135,4 @@ describe('FileUpload', () => {
     dropzone = screen.getByTestId('dropzone')
     expect(dropzone).toHaveClass('border-red-300', 'bg-red-50')
   })
-}) 
+})
