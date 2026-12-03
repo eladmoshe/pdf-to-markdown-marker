@@ -465,7 +465,7 @@ services:
       context: ./backend
       dockerfile: Dockerfile.dev
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     environment:
       - ENVIRONMENT=development
       - LOG_LEVEL=DEBUG
@@ -480,14 +480,14 @@ services:
       - ./logs:/app/logs
     depends_on:
       - redis
-    command: ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
 
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile.dev
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     environment:
       - REACT_APP_API_URL=http://localhost:8000
       - REACT_APP_ENV=development
@@ -521,7 +521,7 @@ services:
       context: ./backend
       dockerfile: Dockerfile.prod
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     environment:
       - ENVIRONMENT=production
       - LOG_LEVEL=INFO
@@ -550,7 +550,7 @@ services:
       context: ./frontend
       dockerfile: Dockerfile.prod
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     environment:
       - REACT_APP_API_URL=http://localhost:8000
       - REACT_APP_ENV=production

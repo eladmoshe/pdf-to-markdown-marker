@@ -84,7 +84,7 @@ print_status "Starting backend server..."
 # Start backend in background
 cd backend
 source venv/bin/activate
-uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --log-level info > ../logs/backend.log 2>&1 &
+uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload --log-level info > ../logs/backend.log 2>&1 &
 BACKEND_PID=$!
 cd ..
 
@@ -122,10 +122,10 @@ echo "=================================================="
 print_success "Development environment is ready!"
 echo ""
 print_status "Services:"
-echo "  🚀 Frontend: http://localhost:3000"
-echo "  🔧 Backend:  http://localhost:8000"
-echo "  📚 API Docs: http://localhost:8000/docs"
-echo "  ❤️  Health:  http://localhost:8000/health"
+echo "  🚀 Frontend: http://127.0.0.1:3000"
+echo "  🔧 Backend:  http://127.0.0.1:8000"
+echo "  📚 API Docs: http://127.0.0.1:8000/docs"
+echo "  ❤️  Health:  http://127.0.0.1:8000/health"
 echo ""
 print_status "Logs:"
 echo "  📝 Backend:  logs/backend.log"
@@ -140,7 +140,7 @@ echo ""
 # Wait for backend to be ready
 print_status "Waiting for backend to be ready..."
 for i in {1..30}; do
-    if curl -s http://localhost:8000/health > /dev/null 2>&1; then
+    if curl --noproxy '*' -sf --max-time 2 http://127.0.0.1:8000/health > /dev/null 2>&1; then
         print_success "Backend is ready!"
         break
     fi
@@ -164,4 +164,4 @@ tail -f logs/backend.log logs/frontend.log &
 TAIL_PID=$!
 
 # Wait for user to stop
-wait $TAIL_PID 
+wait $TAIL_PID

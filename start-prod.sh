@@ -1,7 +1,6 @@
 #!/bin/bash
 
-# PDF to Markdown Converter - Production Startup Script
-# This script starts both backend and frontend services for production
+# PDF to Markdown Converter - Local production build preview
 
 set -e  # Exit on any error
 
@@ -63,16 +62,16 @@ print_status "Starting backend server..."
 # Start backend in production mode
 cd backend
 source venv/bin/activate
-uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4 > ../logs/backend-prod.log 2>&1 &
+uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 > ../logs/backend-prod.log 2>&1 &
 BACKEND_PID=$!
 cd ..
 
 print_success "Backend started in production mode (PID: $BACKEND_PID)"
 
 print_status "Starting frontend server..."
-# Serve built frontend
+# Preview the built frontend with the same API proxy as development.
 cd frontend
-npx serve -s dist -l 3000 > ../logs/frontend-prod.log 2>&1 &
+npm run preview -- --host 127.0.0.1 --port 3000 --strictPort > ../logs/frontend-prod.log 2>&1 &
 FRONTEND_PID=$!
 cd ..
 
@@ -82,9 +81,9 @@ echo "=================================================="
 print_success "Production environment is ready!"
 echo ""
 print_status "Services:"
-echo "  🚀 Frontend: http://localhost:3000"
-echo "  🔧 Backend:  http://localhost:8000"
-echo "  📚 API Docs: http://localhost:8000/docs"
+echo "  🚀 Frontend: http://127.0.0.1:3000"
+echo "  🔧 Backend:  http://127.0.0.1:8000"
+echo "  📚 API Docs: http://127.0.0.1:8000/docs"
 echo ""
 print_status "Logs:"
 echo "  📝 Backend:  logs/backend-prod.log"
@@ -94,4 +93,4 @@ echo ""
 print_status "Press Ctrl+C to stop all services"
 
 # Wait for user to stop
-wait $BACKEND_PID $FRONTEND_PID 
+wait $BACKEND_PID $FRONTEND_PID
