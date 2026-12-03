@@ -18,7 +18,7 @@ open_loopback = build_opener(ProxyHandler({})).open
 
 def listeners(port):
     result = subprocess.run(
-        ["lsof", "-nP", f"-iTCP:{port}", "-sTCP:LISTEN", "-Fn"],
+        ["lsof", "-w", "-nP", f"-iTCP:{port}", "-sTCP:LISTEN", "-Fn"],
         capture_output=True,
         text=True,
         check=False,

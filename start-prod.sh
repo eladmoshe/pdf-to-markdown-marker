@@ -62,7 +62,7 @@ print_status "Starting backend server..."
 # Start backend in production mode
 cd backend
 source venv/bin/activate
-uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 4 > ../logs/backend-prod.log 2>&1 &
+uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 > ../logs/backend-prod.log 2>&1 &
 BACKEND_PID=$!
 cd ..
 

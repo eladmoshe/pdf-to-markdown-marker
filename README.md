@@ -69,8 +69,10 @@ A modern web application that converts PDF files to Markdown format using the po
    - API Documentation: http://127.0.0.1:8000/docs
 
 Both `start-dev.sh` and `start-prod.sh` serve the app only to this computer. Use
-`start-prod.sh` to preview the production frontend build locally. For remote
-access, see the [deployment guide](deployment-guide.md) for HTTPS proxy setup.
+`start-prod.sh` to preview the production frontend build locally. It runs one
+backend worker so uploads and status checks share the same in-memory job store.
+For remote access, keep direct service listeners private and serve users through
+a TLS reverse proxy.
 
 With the app dependencies and `lsof` installed, run
 `python3 tests/check_local_launchers.py` on a development machine with ports

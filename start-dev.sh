@@ -140,7 +140,7 @@ echo ""
 # Wait for backend to be ready
 print_status "Waiting for backend to be ready..."
 for i in {1..30}; do
-    if curl -s http://127.0.0.1:8000/health > /dev/null 2>&1; then
+    if curl --noproxy '*' -sf --max-time 2 http://127.0.0.1:8000/health > /dev/null 2>&1; then
         print_success "Backend is ready!"
         break
     fi

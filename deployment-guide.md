@@ -95,9 +95,9 @@ services:
       context: ./backend
       dockerfile: Dockerfile.dev
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     environment:
-      - PYTHONPATH=/app/src
+      - PYTHONPATH=/app
     env_file:
       - .env.development
     volumes:
@@ -106,9 +106,9 @@ services:
       - ./logs:/app/logs
     depends_on:
       - redis
-    command: ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -119,7 +119,7 @@ services:
       context: ./frontend
       dockerfile: Dockerfile.dev
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     environment:
       - REACT_APP_API_URL=http://localhost:8000
       - REACT_APP_ENV=development
@@ -201,7 +201,7 @@ services:
       context: ./backend
       dockerfile: Dockerfile.prod
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     env_file:
       - .env.staging
     volumes:
@@ -219,7 +219,7 @@ services:
       - redis
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -230,7 +230,7 @@ services:
       context: ./frontend
       dockerfile: Dockerfile.prod
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     environment:
       - REACT_APP_API_URL=https://api-staging.pdfconverter.com
       - REACT_APP_ENV=staging
@@ -324,7 +324,7 @@ services:
       context: ./backend
       dockerfile: Dockerfile.prod
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     env_file:
       - .env.production
     volumes:
@@ -343,7 +343,7 @@ services:
       - redis
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -475,7 +475,7 @@ docker compose -f docker-compose.prod.yml logs -f backend
 # This can take 10-30 minutes depending on internet speed
 
 # Verify deployment
-curl https://api.pdfconverter.com/api/health
+curl https://api.pdfconverter.com/health
 curl https://pdfconverter.com
 ```
 
@@ -504,7 +504,7 @@ for i in $(seq 1 2); do
     sleep 30
     
     # Health check
-    if ! curl -f http://localhost:8000/api/health; then
+    if ! curl -f http://localhost:8000/health; then
         echo "Health check failed for backend replica $i"
         exit 1
     fi
@@ -517,7 +517,7 @@ docker compose -f docker-compose.prod.yml up -d --no-deps frontend
 # Verify deployment
 echo "Verifying deployment..."
 sleep 10
-if curl -f https://api.pdfconverter.com/api/health && curl -f https://pdfconverter.com; then
+if curl -f https://api.pdfconverter.com/health && curl -f https://pdfconverter.com; then
     echo "Deployment successful!"
 else
     echo "Deployment verification failed!"
@@ -549,7 +549,7 @@ docker compose -f docker-compose.prod.yml up -d
 
 # Verify rollback
 sleep 30
-if curl -f https://api.pdfconverter.com/api/health; then
+if curl -f https://api.pdfconverter.com/health; then
     echo "Rollback successful!"
 else
     echo "Rollback failed!"
@@ -564,7 +564,7 @@ fi
 #### Application Health Endpoints
 ```python
 # Health check endpoints
-GET /api/health                    # Basic health check
+GET /health                        # Basic health check
 GET /api/health/detailed           # Comprehensive status
 GET /api/models/status             # Model loading status
 GET /api/metrics                   # Prometheus metrics
@@ -748,6 +748,10 @@ http {
         ssl_certificate /etc/nginx/ssl/fullchain.pem;
         ssl_certificate_key /etc/nginx/ssl/privkey.pem;
         
+        location = /health {
+            proxy_pass http://backend;
+        }
+
         # API rate limiting
         location /api/convert {
             limit_req zone=upload burst=5 nodelay;
@@ -917,7 +921,7 @@ echo "Waiting for services to be ready..."
 sleep 60
 
 # Verify recovery
-if curl -f https://api.pdfconverter.com/api/health; then
+if curl -f https://api.pdfconverter.com/health; then
     echo "Disaster recovery completed successfully!"
 else
     echo "Disaster recovery failed - services not responding"
@@ -979,4 +983,4 @@ while true; do
 done
 ```
 
-This comprehensive deployment guide provides all the necessary information and scripts for successfully deploying and maintaining the Marker-based PDF to Markdown converter in any environment. 
+This comprehensive deployment guide provides all the necessary information and scripts for successfully deploying and maintaining the Marker-based PDF to Markdown converter in any environment.
