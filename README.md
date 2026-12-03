@@ -64,9 +64,18 @@ A modern web application that converts PDF files to Markdown format using the po
    ```
 
 3. **Access the application**
-   - Frontend: http://localhost:3000
-   - Backend API: http://localhost:8000
-   - API Documentation: http://localhost:8000/docs
+   - Frontend: http://127.0.0.1:3000
+   - Backend API: http://127.0.0.1:8000
+   - API Documentation: http://127.0.0.1:8000/docs
+
+Both `start-dev.sh` and `start-prod.sh` serve the app only to this computer. Use
+`start-prod.sh` to preview the production frontend build locally. For remote
+access, see the [deployment guide](deployment-guide.md) for HTTPS proxy setup.
+
+With the app dependencies and `lsof` installed, run
+`python3 tests/check_local_launchers.py` on a development machine with ports
+3000 and 8000 free. The test checks the bind addresses and API proxy without
+uploading a PDF. Pass `start-dev.sh` or `start-prod.sh` to check one launcher.
 
 ### Testing
 
@@ -153,4 +162,4 @@ MIT License - see LICENSE file for details
 
 ---
 
-**Built with ❤️ using AI-assisted development** 
+**Built with ❤️ using AI-assisted development**
